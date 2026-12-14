@@ -1,8 +1,11 @@
 services:
   fcp-audit-viewer:
+    environment:
+      # listen on all interfaces inside the container so the localhost-only port mapping below can reach it
+      INSPECT_HOST: 0.0.0.0
     ports:
       - '3006:3006'
-      - '9006:9229'
+      - '127.0.0.1:9006:9229' # debugger: localhost only, never expose it to the network
     networks:
       - default
       - fcp-audit

@@ -157,7 +157,7 @@ npm run docker:test:watch    # TDD mode
 
 ### Debugging
 ```bash
-npm run dev:debug            # Debugger listening on 0.0.0.0:9229
+npm run dev:debug            # Debugger on 127.0.0.1:9229 (in Docker Compose: localhost:9006)
 ```
 
 ## Component Integration
