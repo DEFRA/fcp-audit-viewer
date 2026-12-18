@@ -14,7 +14,7 @@
     "dev:debug": "npm run frontend:watch & npm run server:debug & wait",
     "docker:build": "docker compose build",
     "docker:dev": "docker compose up",
-    "docker:test": "npm run lint && mkdir -p coverage 2>/dev/null || true && docker compose -p fcp-audit-viewer-test down -v && docker compose -f compose.yml -f compose.test.yml -p fcp-audit-viewer-test run --build --rm fcp-audit-viewer",
+    "docker:test": "(mkdir -p coverage 2>/dev/null || true) && docker compose -p fcp-audit-viewer-test down -v && docker compose -f compose.yml -f compose.test.yml -p fcp-audit-viewer-test run --build --rm fcp-audit-viewer",
     "docker:test:watch": "docker compose -p fcp-audit-viewer-test down -v && docker compose -f compose.yml -f compose.test.yml -f compose.test.watch.yml -p fcp-audit-viewer-test run --build --rm fcp-audit-viewer",
     "docker:test:proxy": "./scripts/test-proxy.sh",
     "frontend:watch": "NODE_ENV=development webpack --watch",
