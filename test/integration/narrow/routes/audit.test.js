@@ -1,6 +1,6 @@
 import { describe, beforeAll, beforeEach, afterAll, afterEach, test, expect, vi } from 'vitest'
 import http2 from 'node:http2'
-import * as cheerio from 'cheerio'
+import { JSDOM } from 'jsdom'
 import '../helpers/setup-server-mocks.js'
 import { expectPageTitle } from '../../../utils/page-title-expect.js'
 import { expectHeader } from '../../../utils/header-expect.js'
@@ -36,7 +36,7 @@ const { createServer } = await import('../../../../src/server.js')
 describe('Audit route', () => {
   let server
   let response
-  let $
+  let document
 
   beforeAll(async () => {
     mockGet.mockResolvedValue({ data: { summary: mockSummary } })
@@ -58,7 +58,7 @@ describe('Audit route', () => {
         }
       }
     })
-    $ = cheerio.load(response.payload)
+    document = new JSDOM(response.payload).window.document
   })
 
   afterAll(async () => {
@@ -70,9 +70,9 @@ describe('Audit route', () => {
   })
 
   test('Should render expected content', () => {
-    expectPageTitle($, '')
-    expectHeader($)
-    expectFooter($)
+    expectPageTitle(document, '')
+    expectHeader(document)
+    expectFooter(document)
   })
 
   test('unauthenticated request redirects', async () => {
@@ -84,7 +84,8 @@ describe('Audit route', () => {
   })
 
   test('renders total count', () => {
-    expect($('[data-testid="app-page-body"]').text()).toContain('42')
+    const elements = document.querySelectorAll('[data-testid="app-page-body"]')
+    expect(Array.from(elements, (element) => element.textContent).join('')).toContain('42')
   })
 
   test('renders application name', () => {
@@ -92,19 +93,19 @@ describe('Audit route', () => {
   })
 
   test('view link points to /results', () => {
-    const link = $('a[href="/results"]')
+    const link = document.querySelectorAll('a[href="/results"]')
     expect(link.length).toBeGreaterThan(0)
-    expect(link.first().text()).toContain('View')
+    expect(link[0].textContent).toContain('View')
   })
 
   test('application view link points to /results with conditions', () => {
-    const link = $('a[href*="/results?conditions"]')
+    const link = document.querySelectorAll('a[href*="/results?conditions"]')
     expect(link.length).toBeGreaterThan(0)
   })
 
   test('Query builder link present', () => {
-    const link = $('a[href="/query"]')
-    expect(link.text().trim()).toBe('Query builder')
+    const link = document.querySelectorAll('a[href="/query"]')
+    expect(Array.from(link, (element) => element.textContent).join('').trim()).toBe('Query builder')
   })
 
   test('calls get with the logged in user oid', async () => {
