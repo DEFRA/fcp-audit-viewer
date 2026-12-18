@@ -12,7 +12,7 @@ permissions:
 
 env:
   AWS_REGION: eu-west-2
-  AWS_ACCOUNT_ID: "094954420758"
+  AWS_ACCOUNT_ID: '094954420758'
 
 jobs:
   build:
@@ -29,10 +29,10 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create Coverage Directory
-        run : mkdir -p -m 777 coverage
+        run: mkdir -p -m 777 coverage
 
       - name: Run Tests
-        run : |
+        run: |
           npm run docker:test
 
       - name: SonarQube Cloud scan
