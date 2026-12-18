@@ -1,5 +1,7 @@
-import neostandard from 'neostandard'
+import { globalIgnores } from 'eslint/config'
+import { neostandard, resolveIgnoresFromGitignore } from 'neostandard'
 
-export default neostandard({
-  ignores: ['.public/**']
-})
+export default [
+  globalIgnores(resolveIgnoresFromGitignore()),
+  ...neostandard()
+]
