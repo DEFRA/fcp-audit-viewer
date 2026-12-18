@@ -117,4 +117,4 @@ async function validateToken (request, session) {
   return { isValid: true, credentials: userSession }
 }
 
-export { getBellOptions, getCookieOptions }
+export { getCookieOptions }

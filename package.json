@@ -31,7 +31,8 @@
     "test:watch": "TZ=UTC vitest",
     "check:synthetic-ids": "sfd-id-check --staged",
     "format": "prettier --log-level warn --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "author": "Defra DDTS",
   "contributors": [
@@ -55,13 +56,11 @@
     "@hapi/vision": "7.0.3",
     "@hapi/wreck": "18.1.2",
     "@hapi/yar": "11.0.3",
-    "aws-embedded-metrics": "4.2.0",
     "blankie": "5.0.0",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
     "cssnano": "7.0.7",
     "cssnano-preset-default": "7.0.7",
-    "date-fns": "4.1.0",
     "govuk-frontend": "6.1.0",
     "hapi-pino": "13.0.0",
     "hapi-pulse": "4.0.0",
@@ -70,8 +69,7 @@
     "nunjucks": "3.2.4",
     "pino": "10.0.0",
     "pino-pretty": "13.0.0",
-    "qs": "6.16.1",
-    "semver": "7.7.2"
+    "qs": "6.16.1"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "5.0.3",
@@ -84,18 +82,15 @@
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
     "jsdom": "26.1.0",
+    "knip": "6.55.0",
     "neostandard": "0.14.2",
-    "postcss-load-config": "6.0.1",
     "postcss-loader": "8.1.1",
     "prettier": "3.10.2",
     "sass": "1.89.2",
     "sass-loader": "16.0.5",
     "source-map-loader": "5.0.0",
-    "stylelint": "17.16.0",
-    "stylelint-config-gds": "3.0.0",
     "terser-webpack-plugin": "5.4.0",
     "vitest": "5.0.3",
-    "vitest-fetch-mock": "0.4.5",
     "webpack": "5.105.0",
     "webpack-assets-manifest": "6.2.1",
     "webpack-cli": "6.0.1"
