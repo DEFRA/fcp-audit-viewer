@@ -34,6 +34,7 @@ export default {
     poll: 1000
   },
   output: {
+    clean: true,
     filename:
       NODE_ENV === 'production'
         ? 'javascripts/[name].[contenthash:7].min.js'
@@ -45,7 +46,6 @@ export default {
         : 'javascripts/[name].js',
 
     path: path.join(dirname, '.public'),
-    clean: true,
     publicPath: '/public/',
     libraryTarget: 'module',
     module: true

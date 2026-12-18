@@ -1,6 +1,6 @@
 import { describe, beforeAll, afterAll, test, expect, vi } from 'vitest'
 import http2 from 'node:http2'
-import * as cheerio from 'cheerio'
+import { JSDOM } from 'jsdom'
 import '../helpers/setup-server-mocks.js'
 import { getOptions } from '../../../utils/helpers.js'
 
@@ -39,7 +39,7 @@ const { createServer } = await import('../../../../src/server.js')
 describe('Results route', () => {
   let server
   let response
-  let $
+  let document
 
   beforeAll(async () => {
     mockGet.mockResolvedValue(mockResponse)
@@ -50,7 +50,7 @@ describe('Results route', () => {
     const options = getOptions('results', 'GET')
 
     response = await server.inject(options)
-    $ = cheerio.load(response.payload)
+    document = new JSDOM(response.payload).window.document
   })
 
   afterAll(async () => {
@@ -95,9 +95,9 @@ describe('Results route', () => {
 
     const options = getOptions('results', 'GET')
     const paginatedResponse = await server.inject(options)
-    const $paginated = cheerio.load(paginatedResponse.payload)
+    const paginatedDocument = new JSDOM(paginatedResponse.payload).window.document
 
-    const nextLink = $paginated('.govuk-pagination__next')
+    const nextLink = paginatedDocument.querySelectorAll('.govuk-pagination__next')
     expect(nextLink.length).toBeGreaterThan(0)
   })
 
@@ -114,14 +114,14 @@ describe('Results route', () => {
       url: '/results?page=2',
       auth: { strategy: 'session', credentials: { scope: ['Audit.View'], sessionId: 'test-session-id' } }
     })
-    const $page2 = cheerio.load(page2Response.payload)
+    const page2Document = new JSDOM(page2Response.payload).window.document
 
-    const prevLink = $page2('.govuk-pagination__prev')
+    const prevLink = page2Document.querySelectorAll('.govuk-pagination__prev')
     expect(prevLink.length).toBeGreaterThan(0)
   })
 
   test('No previous pagination link on page 1', () => {
-    const prevLink = $(' .govuk-pagination__prev')
+    const prevLink = document.querySelectorAll('.govuk-pagination__prev')
     expect(prevLink.length).toBe(0)
   })
 
@@ -137,7 +137,7 @@ describe('Results route', () => {
   })
 
   test('Back link is present in the page', () => {
-    const backLink = $(' .govuk-back-link')
+    const backLink = document.querySelectorAll('.govuk-back-link')
     expect(backLink.length).toBeGreaterThan(0)
   })
 
@@ -164,9 +164,9 @@ describe('Results route', () => {
       url: '/results?pageSize=1&conditions%5B0%5D%5BcustomField%5D=caseid&conditions%5B0%5D%5Boperator%5D=eq&conditions%5B0%5D%5Bvalue%5D=foo',
       auth
     })
-    const page = cheerio.load(res.payload)
-    const downloadHref = page('a[href^="/download?"]').attr('href')
-    const nextHref = page('a[href^="/results?"][href*="page=2"]').first().attr('href')
+    const page = new JSDOM(res.payload).window.document
+    const downloadHref = page.querySelector('a[href^="/download?"]')?.getAttribute('href')
+    const nextHref = page.querySelector('a[href^="/results?"][href*="page=2"]')?.getAttribute('href')
 
     expect(decodeURIComponent(downloadHref)).toContain('[customField]=caseid')
     expect(decodeURIComponent(downloadHref)).not.toContain('details.caseid')
@@ -209,8 +209,8 @@ describe('Results route', () => {
       auth: { strategy: 'session', credentials: { scope: ['Audit.View'], sessionId: 'test-session-id' } }
     })
 
-    const $ref = cheerio.load(refResponse.payload)
-    expect($ref('.govuk-back-link').attr('href')).toBe('/')
+    const refDocument = new JSDOM(refResponse.payload).window.document
+    expect(refDocument.querySelector('.govuk-back-link')?.getAttribute('href')).toBe('/')
   })
 
   test('pagination includes ellipsis when current page is far from edges', async () => {
