@@ -19,8 +19,8 @@
     "docker:test:proxy": "./scripts/test-proxy.sh",
     "frontend:watch": "NODE_ENV=development webpack --watch",
     "git:pre-commit-hook": "npm run lint:fix",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint . && npm run format:check",
+    "lint:fix": "eslint . --fix && npm run format",
     "postinstall": "npm run setup:husky",
     "postversion": "git add package.json package-lock.json && git commit -m $npm_package_version",
     "server:debug": "node --watch-path=./src --inspect-brk=${INSPECT_HOST:-127.0.0.1} .",
@@ -29,7 +29,9 @@
     "start": "NODE_ENV=production node --use-strict .",
     "test": "TZ=UTC vitest run --coverage",
     "test:watch": "TZ=UTC vitest",
-    "check:synthetic-ids": "sfd-id-check --staged"
+    "check:synthetic-ids": "sfd-id-check --staged",
+    "format": "prettier --log-level warn --write .",
+    "format:check": "prettier --check ."
   },
   "author": "Defra DDTS",
   "contributors": [
@@ -84,6 +86,7 @@
     "neostandard": "0.14.2",
     "postcss-load-config": "6.0.1",
     "postcss-loader": "8.1.1",
+    "prettier": "3.10.2",
     "sass": "1.89.2",
     "sass-loader": "16.0.5",
     "source-map-loader": "5.0.0",
