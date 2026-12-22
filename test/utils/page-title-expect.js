@@ -1,7 +1,7 @@
 import { expect } from 'vitest'
 import { config } from '../../src/config/config.js'
 
-export function expectPageTitle ($, title) {
+export function expectPageTitle (document, title) {
   const _title = title ? `${title} | ` : ''
-  expect($('title').text()).toMatch(`${_title}${config.get('serviceName')}`)
+  expect(document.querySelector('title')?.textContent).toMatch(`${_title}${config.get('serviceName')}`)
 }

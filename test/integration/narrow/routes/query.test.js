@@ -1,6 +1,6 @@
 import { describe, beforeAll, afterAll, test, expect } from 'vitest'
 import http2 from 'node:http2'
-import * as cheerio from 'cheerio'
+import { JSDOM } from 'jsdom'
 import '../helpers/setup-server-mocks.js'
 import { getOptions } from '../../../utils/helpers.js'
 
@@ -10,7 +10,7 @@ const { createServer } = await import('../../../../src/server.js')
 describe('Query route', () => {
   let server
   let response
-  let $
+  let document
 
   beforeAll(async () => {
     server = await createServer()
@@ -19,7 +19,7 @@ describe('Query route', () => {
     const options = getOptions('query', 'GET')
 
     response = await server.inject(options)
-    $ = cheerio.load(response.payload)
+    document = new JSDOM(response.payload).window.document
   })
 
   afterAll(async () => {
@@ -39,52 +39,52 @@ describe('Query route', () => {
   })
 
   test('Form action attribute is /results', () => {
-    const form = $('form')
-    expect(form.attr('action')).toBe('/results')
+    const form = document.querySelector('form')
+    expect(form?.getAttribute('action')).toBe('/results')
   })
 
   test('Form method attribute is GET', () => {
-    const form = $('form')
-    expect(form.attr('method').toLowerCase()).toBe('get')
+    const form = document.querySelector('form')
+    expect(form?.getAttribute('method')?.toLowerCase()).toBe('get')
   })
 
   test('Condition row field select is present', () => {
-    const select = $('select[id^="conditions-"][id$="-field"]')
+    const select = document.querySelectorAll('select[id^="conditions-"][id$="-field"]')
     expect(select.length).toBeGreaterThan(0)
   })
 
   test('Condition row operator select is present', () => {
-    const select = $('select[id^="conditions-"][id$="-operator"]')
+    const select = document.querySelectorAll('select[id^="conditions-"][id$="-operator"]')
     expect(select.length).toBeGreaterThan(0)
   })
 
   test('Condition row value input is present', () => {
-    const input = $('input[id^="conditions-"][id$="-value"]')
+    const input = document.querySelectorAll('input[id^="conditions-"][id$="-value"]')
     expect(input.length).toBeGreaterThan(0)
   })
 
   test('Field select includes application option', () => {
-    const option = $('option[value="application"]')
+    const option = document.querySelectorAll('option[value="application"]')
     expect(option.length).toBeGreaterThan(0)
   })
 
   test('Field select includes audit.entities.entity option', () => {
-    const option = $('option[value="audit.entities.entity"]')
+    const option = document.querySelectorAll('option[value="audit.entities.entity"]')
     expect(option.length).toBeGreaterThan(0)
   })
 
   test('Operator select includes equal to option', () => {
-    const option = $('option[value="eq"]')
+    const option = document.querySelectorAll('option[value="eq"]')
     expect(option.length).toBeGreaterThan(0)
   })
 
   test('Operator select includes notContains option', () => {
-    const option = $('option[value="notContains"]')
+    const option = document.querySelectorAll('option[value="notContains"]')
     expect(option.length).toBeGreaterThan(0)
   })
 
   test('Add condition link is present', () => {
-    const link = $('#add-condition')
+    const link = document.querySelectorAll('#add-condition')
     expect(link.length).toBe(1)
   })
 
@@ -95,10 +95,10 @@ describe('Query route', () => {
       url,
       auth: { strategy: 'session', credentials: { scope: ['Audit.View'], sessionId: 'test-session-id' } }
     })
-    const $pp = cheerio.load(prePopResponse.payload)
+    const prePopDocument = new JSDOM(prePopResponse.payload).window.document
 
-    const select = $pp('select[id="conditions-0-field"]')
-    expect(select.find('option[value="application"]').attr('selected')).toBeDefined()
+    const option = prePopDocument.querySelector('#conditions-0-field option[value="application"]')
+    expect(option?.hasAttribute('selected')).toBe(true)
   })
 
   test('Pre-populates condition value from query param', async () => {
@@ -108,9 +108,9 @@ describe('Query route', () => {
       url,
       auth: { strategy: 'session', credentials: { scope: ['Audit.View'], sessionId: 'test-session-id' } }
     })
-    const $pp = cheerio.load(prePopResponse.payload)
+    const prePopDocument = new JSDOM(prePopResponse.payload).window.document
 
-    const input = $pp('input[id="conditions-0-value"]')
-    expect(input.attr('value')).toBe('FCP001')
+    const input = prePopDocument.querySelector('input[id="conditions-0-value"]')
+    expect(input?.getAttribute('value')).toBe('FCP001')
   })
 })

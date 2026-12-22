@@ -1,4 +1,4 @@
-ARG PARENT_VERSION=3.2.8-node24.22.3
+ARG PARENT_VERSION=3.2.13-node24.24.0
 ARG PORT=3006
 ARG PORT_DEBUG=9229
 
@@ -14,7 +14,7 @@ ENV PORT=${PORT}
 EXPOSE ${PORT} ${PORT_DEBUG}
 
 COPY --chown=node:node --chmod=755 package*.json .npmrc ./
-RUN npm install
+RUN npm ci --ignore-scripts
 COPY --chown=node:node --chmod=755 . .
 RUN npm run build:frontend
 
@@ -37,11 +37,11 @@ ENV TZ="Europe/London"
 USER root
 RUN apk add --no-cache curl
 
-COPY --from=production_build --chown=root:root /home/node/package*.json ./
+COPY --from=production_build --chown=root:root /home/node/package*.json /home/node/.npmrc ./
 COPY --from=production_build --chown=root:root /home/node/src ./src/
 COPY --from=production_build --chown=root:root /home/node/.public/ ./.public/
 
-RUN npm ci --omit=dev
+RUN npm ci --ignore-scripts --omit=dev
 
 # Remove write permissions
 RUN chmod -R a-w /home/node

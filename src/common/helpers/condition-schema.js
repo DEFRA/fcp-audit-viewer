@@ -1,6 +1,6 @@
 import Joi from 'joi'
 
-export const VALID_FIELDS = [
+const VALID_FIELDS = [
   'user',
   'sessionid',
   'correlationid',
@@ -23,7 +23,7 @@ export const VALID_FIELDS = [
   'audit.accounts.personId'
 ]
 
-export const VALID_OPERATORS = ['eq', 'ne', 'lt', 'gt', 'contains', 'notContains']
+const VALID_OPERATORS = ['eq', 'ne', 'lt', 'gt', 'contains', 'notContains']
 
 export const conditionSchema = Joi.object({
   field: Joi.string().valid(...VALID_FIELDS).allow('').default(''),

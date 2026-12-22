@@ -42,6 +42,13 @@ Run the application in `development` mode:
 npm run docker:dev
 ```
 
+### Code quality checks
+
+After installing the development dependencies, run `npm run check` locally before opening a pull
+request. CI runs the same code quality checks.
+
+Run `npm run docker:test` separately to execute the Docker-based test suite.
+
 ### Testing
 
 Tests **must** be run using Docker as configuration is applied via Docker Compose:
@@ -79,11 +86,11 @@ npm run docker:test:proxy
 
 The following must be set in CDP environments (via cdp-app-config), or the service fails config validation at startup:
 
-| Variable | Description |
-|----------|-------------|
+| Variable             | Description                                                                    |
+| -------------------- | ------------------------------------------------------------------------------ |
 | `NODE_USE_ENV_PROXY` | Enables Node.js native proxy support for `HTTPS_PROXY`/`NO_PROXY`, must be `1` |
-| `HTTPS_PROXY` | Outbound proxy URL for HTTPS requests |
-| `NO_PROXY` | Hosts that bypass the outbound proxy, e.g. SNS |
+| `HTTPS_PROXY`        | Outbound proxy URL for HTTPS requests                                          |
+| `NO_PROXY`           | Hosts that bypass the outbound proxy, e.g. SNS                                 |
 
 ### npm scripts
 
