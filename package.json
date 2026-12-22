@@ -79,7 +79,7 @@
     "eslint": "9.29.0",
     "fcp-sfd-core": "github:DEFRA/fcp-sfd-core#95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939",
     "husky": "9.1.7",
-    "jsdom": "26.1.0",
+    "jsdom": "31.3.0",
     "neostandard": "0.12.1",
     "postcss-load-config": "6.0.1",
     "postcss-loader": "8.1.1",
