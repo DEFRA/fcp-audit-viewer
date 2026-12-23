@@ -84,7 +84,7 @@
     "neostandard": "0.14.2",
     "postcss-loader": "8.1.1",
     "prettier": "3.10.3",
-    "sass": "1.89.2",
+    "sass": "1.109.0",
     "sass-loader": "16.0.5",
     "source-map-loader": "5.0.0",
     "terser-webpack-plugin": "5.4.0",
