@@ -9,6 +9,11 @@ on:
       - reopened
       - synchronize
       - ready_for_review
+  # Run the required checks on the merge queue's temporary branch, so PRs are
+  # tested against the latest main without having to be kept up to date
+  merge_group:
+    types:
+      - checks_requested
 
 permissions:
   contents: read
@@ -24,6 +29,9 @@ jobs:
 
       - name: Check for real-looking CRNs and SBIs
         uses: DEFRA/fcp-sfd-core/.github/actions/check-synthetic-ids@95f58ade56b2d0dd0f15bdcba6a5f37a54bcc939 # main
+        with:
+          # Empty for pull_request events, where the action works out the base itself
+          base: ${{ github.event.merge_group.base_sha }}
 
       - name: Dependency Review
         uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
@@ -65,8 +73,10 @@ jobs:
           docker build --no-cache --tag fcp-audit-viewer .
           exit $?
 
+      # Not on the merge queue: its temporary branches would show up as branches in
+      # SonarQube Cloud, and main is scanned after merge by publish.yml
       - name: SonarQube Cloud scan
-        if: github.actor != 'dependabot[bot]'
+        if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
