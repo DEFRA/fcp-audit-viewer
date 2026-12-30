@@ -60,7 +60,7 @@
     "blankie": "5.0.0",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
-    "govuk-frontend": "6.1.0",
+    "govuk-frontend": "6.6.0",
     "hapi-pino": "13.0.0",
     "hapi-pulse": "4.0.0",
     "ioredis": "5.9.2",
